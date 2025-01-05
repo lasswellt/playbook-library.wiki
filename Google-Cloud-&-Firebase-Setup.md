@@ -102,9 +102,10 @@ To use Firestore, you need to choose a mode: **Native mode** (recommended) or **
 
 1. **In the [Firebase Console](https://console.firebase.google.com/)**, go to **Build** > **Firestore Database**.
 2. Click **Create Database**.
-3. Select **Start in Production mode** or **Start in Test mode** (Production mode recommended for real deployments).
-4. Choose a **Cloud Firestore location** close to your main user base.
-5. Click **Enable**.
+3.1. Choose a Database ID (I usually just leave as default)
+3.2. Choose a **Cloud Firestore location** close to your main user base.
+4. Choose **Start in production mode**, you can use test mode but the database is fully open
+5. Click **Create**.
 
 > **CLI Note**:  
    ```bash
