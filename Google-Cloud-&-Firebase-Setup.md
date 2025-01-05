@@ -77,6 +77,11 @@ From the **Cloud Console**:
 
 1. Go to **APIs & Services** > **Library**.
 2. In the search bar, type each API name (e.g., "Secret Manager API") and click **Enable**.
+ - [Secret Manager API](https://console.cloud.google.com/marketplace/product/google/secretmanager.googleapis.com)
+ - [Cloud Functions API](https://console.cloud.google.com/apis/library/cloudfunctions.googleapis.com)
+ - [Google Cloud Firestore API](https://console.cloud.google.com/apis/library/firestore.googleapis.com)
+ - [App Engine Admin API](https://console.cloud.google.com/apis/library/appengine.googleapis.com)
+ - [Firebase Management API](https://console.cloud.google.com/apis/library/firebase.googleapis.com)
 
 Or **via CLI** (recommended for speed):
 
