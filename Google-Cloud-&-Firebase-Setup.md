@@ -195,6 +195,33 @@ This is optional unless your architecture demands it.
   gcloud config set project example-system-12345
   ```
 
+
+> To change projects in the Google Cloud CLI (`gcloud`), use the following command:
+
+> ```bash
+> gcloud config set project [PROJECT_ID]
+> ```
+
+> ### Example:
+> If your project ID is `my-cool-project`, run:
+> ```bash
+> gcloud config set project my-cool-project
+> ```
+
+> ### Verify Current Project:
+> To confirm the active project, run:
+> ```bash
+> gcloud config get-value project
+> ```
+
+> ### List Available Projects:
+> To view all projects you have access to, run:
+> ```bash
+> gcloud projects list
+> ```
+
+> This ensures you're working in the correct project context for subsequent `gcloud` commands.
+
 ---
 
 ## 1.9. **Summarized Command List**
