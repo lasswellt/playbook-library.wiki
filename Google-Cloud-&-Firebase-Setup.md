@@ -98,14 +98,12 @@ gcloud services enable \
 
 ## 1.4. **Configure Firestore**
 
-To use Firestore, you need to choose a mode: **Native mode** (recommended) or **Datastore mode**. Native mode is typically what you want for Firebase.
-
 1. **In the [Firebase Console](https://console.firebase.google.com/)**, go to **Build** > **Firestore Database**.
 2. Click **Create Database**.
-3.1. Choose a Database ID (I usually just leave as default)
-3.2. Choose a **Cloud Firestore location** close to your main user base.
-4. Choose **Start in production mode**, you can use test mode but the database is fully open
-5. Click **Create**.
+3. Choose a Database ID (I usually just leave as default)
+4. Choose a **Cloud Firestore location** close to your main user base.
+5. Choose **Start in production mode**, you can use test mode but the database is fully open
+6. Click **Create**.
 
 > **CLI Note**:  
    ```bash
@@ -120,18 +118,27 @@ To use Firestore, you need to choose a mode: **Native mode** (recommended) or **
 To automate deployments (e.g., using GitHub Actions), we create a dedicated **service account** with limited permissions.
 
 1. **Go to the** [[IAM & Admin > Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts)](https://console.cloud.google.com/iam-admin/serviceaccounts) **in the Cloud Console**.
-2. Click **Create Service Account**.
+2. Select a project if not already selected 
+3. Click **Create Service Account**.
    - **Name**: e.g., `github-actions-sa`
-   - **ID**: e.g., `github-actions-sa@example-system-12345.iam.gserviceaccount.com`
-3. **Grant roles**:
+   - **ID**: e.g., `github-actions-sa@example-system-12345.iam.gserviceaccount.com`; leave default typically
+   - **Description**: add a description here, something like `sa for github actions automations`
+   - Click **Create and Continue**
+3. **Grant this service account access to project (optional)**:
    - **Secret Manager Secret Accessor** (to read secrets from Secret Manager).
    - **Firebase Hosting Admin** or **Owner** (or whichever minimal set of roles your deployment needs).
-   - (Optional) **Storage Admin** if you need to handle files in Cloud Storage, or **Cloud Functions Developer** if deploying functions.
-
-4. **Create and download the key**:
-   - On the final step of service account creation, check **"Furnish a new private key"**.
-   - Choose **JSON** format.
-   - Save the `.json` file (e.g., `gcloud-key.json`) to a **secure** location.  
+   - (Optional) **Storage Admin** if you need to handle files in Cloud Storage.
+   - (Optional) **Cloud Functions Developer** if deploying functions.
+   - Click **Continue**
+4. **Grant users access to this service account (optional)**:
+   - You only need to do this if you have other users that you want to have access to this service account.
+   - Click **Done**
+5. Click on the newly created service account
+6. Click **Keys**
+   - Click **Add Key**
+   - Click **Create a new key**
+   - Choose **JSON** and click **Create**
+   - Your key file has downloaded
 
 > **CLI Alternative**:
    ```bash
