@@ -137,6 +137,38 @@ pnpm create quasar
 - **Note**: If Quasar asks to create a folder named the same as the repo, choose “No” or simply create the project in the current directory. If needed, run `quasar create <project-name>` and then move the files into the root.  
 - **Answer** Quasar’s prompts (Vue 3, Vite vs. Webpack, Pinia vs. Vuex, etc.) in line with your preferences.
 
+```text
+? What would you like to build? » - Use arrow-keys. Return to submit.
+>   App with Quasar CLI, let's go! - spa/pwa/ssr/bex/electron/capacitor/cordova
+? Project folder: ... 
+>   src
+? Pick Quasar version: » - Use arrow-keys. Return to submit.
+>   Quasar v2 (Vue 3 | latest and greatest) - recommended
+? Pick script type:
+>   Typescript
+? Pick Quasar App CLI variant:
+>   Quasar App CLI with Webpack (v4)
+? Package name: » host (or whatever you want to call the package)
+? Project product name: (must start with letter if building mobile apps) » host
+? Project description: » host project
+? Pick a Vue component style:
+>   Composition API with <script setup> - recommended
+? Pick your CSS preprocessor:
+>   Sass with SCSS syntax
+    Sass with indented syntax
+    None (the others will still be available)
+? Check the features needed for your project: »
+(*)   Linting (ESLint)
+(*)   State Management (Pinia)
+(*)   axios
+( )   vue-i18n
+? Add Prettier for code formatting? ... yes
+? Install project dependencies? (recommended) » - Use arrow-keys. Return to submit.
+>   Yes, use pnpm
+```
+
+> We’re choosing Webpack for this multi-project Quasar configuration because it offers native support for Module Federation, which is critical to dynamically load and integrate sub-projects (like Knowledge, and Administration) into the host application. Webpack's proven track record, robust ecosystem, and advanced build capabilities make it ideal for handling complex, modular architectures like our multi-repository setup. Additionally, its powerful code-splitting, shared dependency management, and flexibility ensure optimal performance and maintainability for an enterprise-scale, multi-tenant system.
+
 ### 2.4.3. **Adjust the generated structure** to match your desired layout:
 - Move or rename folders so that `src`, `tests`, `docs`, `config`, and `build` exist as you planned.
 - For example, if Quasar places `router` in `src/router`, keep it there. If you want it in `src/router`, just confirm that’s consistent across all repos.
