@@ -17,7 +17,7 @@ Welcome to the **Comprehensive Multi-Project Quasar & Firebase Playbook**. This 
 ## **Playbook Overview**
 Each page in this wiki dives into a specific aspect of the development lifecycle:
 
-1. **Google Cloud & Firebase Setup** – Laying the foundation for your project’s hosting, database, and secrets management.  
+1. **[Google Cloud & Firebase Setup](https://github.com/lasswellt/playbook-library/wiki/Google-Cloud-&-Firebase-Setup)** – Laying the foundation for your project’s hosting, database, and secrets management.  
 2. **Multi-Repository Structure** – Designing a code organization strategy for scalable teamwork.  
 3. **Quasar Project Initialization** – Getting each project up and running with Quasar’s best practices.  
 4. **Global Router & Store Configuration** – Ensuring a unified navigation and shared state across projects.  
