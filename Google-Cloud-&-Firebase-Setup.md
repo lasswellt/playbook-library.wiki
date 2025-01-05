@@ -7,7 +7,7 @@ This guide assumes you are starting from scratch. We will cover creating a new G
 ## 1.1. **Create or Select a Google Cloud Project**
 
 1. **Sign in** to [[Google Cloud Console](https://console.cloud.google.com/)](https://console.cloud.google.com/) with an account that has permissions to create or manage projects.  
-2. **Open the Project Selector** by clicking on the drop-down menu at the top-left where it might say "Select a project" or show an existing project name.  
+2. **Open the Project Selector** by clicking on the drop-down menu at the top-left, to the right side of the "Google Cloud" logo. It might say "Select a project" or show an existing project name.  
 3. **Create a new Project** (if you want a fresh environment):
    1. Click **New Project**.
    2. Provide a **Project name** (e.g., **"example-system"**).
