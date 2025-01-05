@@ -161,6 +161,7 @@ To automate deployments (e.g., using GitHub Actions), we create a dedicated **se
 
 1. **Go to your GitHub repository** settings:  
    **Settings** > **Security** > **Secrets and variables** > **Actions** > **New repository secret**.
+   - `https://github.com/{username}/{repository}/settings/secrets/actions`
 2. **Name the secret**, for example:  
    - `GCLOUD_SERVICE_ACCOUNT_KEY`
 3. **Paste the entire JSON content** of `gcloud-key.json` into the secret value.
