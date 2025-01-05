@@ -100,7 +100,7 @@ gcloud services enable \
 
 To use Firestore, you need to choose a mode: **Native mode** (recommended) or **Datastore mode**. Native mode is typically what you want for Firebase.
 
-1. **In the Firebase Console**, go to **Build** > **Firestore Database**.
+1. **In the [Firebase Console](https://console.firebase.google.com/)**, go to **Build** > **Firestore Database**.
 2. Click **Create Database**.
 3. Select **Start in Production mode** or **Start in Test mode** (Production mode recommended for real deployments).
 4. Choose a **Cloud Firestore location** close to your main user base.
