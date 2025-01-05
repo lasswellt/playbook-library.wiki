@@ -52,9 +52,14 @@ Next, we associate the newly created Google Cloud project with Firebase services
 
 > **Alternatively**, you can do this via the **Firebase Console**:
   1. Go to [https://console.firebase.google.com/](https://console.firebase.google.com/).
-  2. Click **Add Project**.
-  3. Choose **"Use an existing Google Cloud project"** and select **`example-system-12345`**.
-  4. Continue through the setup wizard.
+  2. Click **Create a project**.
+  3. Click **Add Firebase to Google Cloud project**
+  4. Click **Select a Google Cloud Project** and select **`example-system-12345`**.
+  5. Confirm Firebase pricing plan
+  6. Click **Continue** on the a few things to remember page
+  7. (Optional) Enable Google Analytics and click Continue
+  8. (Optional) Choose your Google Analytics account (if you don't have one create one)
+  9. Click Add Firebase, it will now setup firebase on that project
 
 ---
 
