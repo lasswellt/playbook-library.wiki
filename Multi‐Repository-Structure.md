@@ -126,13 +126,13 @@ Repeat a similar structure for each **sub-project** repo (`example-knowledge`, e
 
 If you haven’t already done this from Step 1:
 ```bash
-npm install -g @quasar/cli
+pnpm add -g @quasar/cli
 ```
 
 ### 2.4.2. **Inside each repository**, run:
 ```bash
 cd example-host
-quasar create .
+pnpm create quasar
 ```
 - **Note**: If Quasar asks to create a folder named the same as the repo, choose “No” or simply create the project in the current directory. If needed, run `quasar create <project-name>` and then move the files into the root.  
 - **Answer** Quasar’s prompts (Vue 3, Vite vs. Webpack, Pinia vs. Vuex, etc.) in line with your preferences.
