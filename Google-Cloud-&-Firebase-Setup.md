@@ -36,6 +36,10 @@ Next, we associate the newly created Google Cloud project with Firebase services
    ```bash
    npm install -g firebase-tools
    ```
+   or 
+   ```bash
+   npm update -g firebase-tools
+   ```
 2. **Log in**:
    ```bash
    firebase login
