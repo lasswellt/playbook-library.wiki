@@ -546,9 +546,13 @@ git clone https://github.com/YourOrg/example-administration.git
 
 # 5. Initialize Quasar in the host repository
 cd example-host
+mkdir src
 pnpm create quasar@latest
 # Follow prompts (Quasar v2, Webpack, TypeScript, Pinia, etc.)
-mkdir docs tests config build
+mkdir docs 
+mkdir tests 
+mkdir config 
+mkdir build
 mv README.md docs/README.md
 git add .
 git commit -m "Initialize Quasar project in example-host"
