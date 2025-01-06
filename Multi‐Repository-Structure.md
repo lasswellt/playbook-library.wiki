@@ -326,11 +326,19 @@ export const useTenantStore = defineStore('tenant', {
 
 > **File**: `quasar.config.js`
 ```javascript
-/* eslint-disable @typescript-eslint/no-var-requires */
-const { defineConfig } = require('@quasar/app-webpack');
-const { ModuleFederationPlugin } = require('webpack').container;
+import { defineConfig } from '#q-app/wrappers';
+// import { Configuration } from 'webpack'; // If you need extra typing
+// IMPORTANT: If you get type errors, switch to require():
+// const { ModuleFederationPlugin } = require('webpack').container;
+import { container } from 'webpack';
+const { ModuleFederationPlugin } = container;
 
-module.exports = defineConfig(() => {
+/**
+ * Adjust the "name" and "remotes"/"exposes" below based on whether
+ * this Quasar project is the host or a remote (sub-project).
+ * This example shows a "host" configuration that loads remote apps.
+ */
+export default defineConfig((/* ctx */) => {
   return {
     eslint: {
       warnings: true,
@@ -338,40 +346,74 @@ module.exports = defineConfig(() => {
     },
 
     boot: [
-      'axios', // or any additional boot files
+      'axios',
     ],
 
     css: [
-      'app.scss', // Ensure this matches your global SCSS
+      'app.scss'
     ],
 
     extras: [
       'roboto-font',
-      'material-icons', // or any other icons you use
+      'material-icons'
     ],
 
     build: {
-      vueRouterMode: 'history', // Using history mode for cleaner URLs
+      // Choose your preferred router mode
+      vueRouterMode: 'hash',
 
-      // Adjust for the latest ES targets or your project’s browser requirements
       esbuildTarget: {
         browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
-        node: 'node20',
+        node: 'node20'
       },
 
       typescript: {
         strict: true,
-        vueShim: true,
+        vueShim: true
       },
 
       chainWebpack(chain) {
         chain.plugin('module-federation').use(ModuleFederationPlugin, [
           {
+            /**
+             * If this is your HOST, name it appropriately.
+             * If this is a REMOTE (sub-project),
+             * then "name" is the name of the remote, and you would add `exposes`.
+             */
             name: 'host',
+
+            /**
+             * REMOTES:
+             *   - Key: import alias used in your imports
+             *   - Value: <remoteName>@<publicUrlOfRemote>/remoteEntry.js
+             *
+             * Example usage:
+             *   import('remoteName/SomeExposedComponent')
+             */
             remotes: {
-              knowledge: 'knowledge@https://knowledge-yourproject.web.app/remoteEntry.js',
               admin: 'admin@https://admin-yourproject.web.app/remoteEntry.js',
+              knowledge: 'knowledge@https://knowledge-yourproject.web.app/remoteEntry.js',
             },
+
+            /**
+             * EXPOSES (only needed if this Quasar app is also a remote).
+             *
+             * For a sub-project:
+             *   name: 'admin',
+             *   filename: 'remoteEntry.js',
+             *   exposes: {
+             *     './App': './src/App.vue',
+             *   },
+             */
+            exposes: {
+              // './App': './src/App.vue'
+            },
+
+            /**
+             * SHARED dependencies to avoid duplicates across host/remotes.
+             * "singleton: true" is recommended for Vue and key libraries.
+             * "eager: true" means they are loaded on startup (no lazy loading).
+             */
             shared: {
               vue: { singleton: true, eager: true },
               'vue-router': { singleton: true, eager: true },
@@ -383,50 +425,49 @@ module.exports = defineConfig(() => {
     },
 
     devServer: {
-      server: {
-        type: 'http',
-      },
-      open: true, // Opens browser on start
+      server: { type: 'http' },
+      open: true
     },
 
     framework: {
-      config: {
-        // Global Quasar configuration if needed
-      },
-      plugins: [
-        // e.g., Notify, Dialog, etc.
-      ],
+      config: {},
+      plugins: []
     },
 
     animations: [],
 
     ssr: {
       prodPort: 3000,
-      middlewares: ['render'],
+      middlewares: [
+        'render'
+      ],
+      pwa: false
     },
 
     pwa: {
-      workboxMode: 'GenerateSW',
+      workboxMode: 'GenerateSW'
     },
 
     capacitor: {
-      hideSplashscreen: true,
+      hideSplashscreen: true
     },
 
     electron: {
       preloadScripts: ['electron-preload'],
       inspectPort: 5858,
       bundler: 'packager',
+
       builder: {
-        appId: 'host',
-      },
+        appId: 'host'
+      }
     },
 
     bex: {
-      extraScripts: [],
-    },
+      extraScripts: []
+    }
   };
 });
+
 ```
 
 ### 2.6.2. **Sub-Projects**
