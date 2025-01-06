@@ -83,7 +83,6 @@ cd ..
 
 ```
 
-
 > **Example** (for `example-host`):
 
 ```
@@ -134,7 +133,6 @@ pnpm add -g @quasar/cli
 cd example-host
 pnpm create quasar
 ```
-- **Note**: If Quasar asks to create a folder named the same as the repo, choose “No” or simply create the project in the current directory. If needed, run `quasar create <project-name>` and then move the files into the root.  
 - **Answer** Quasar’s prompts (Vue 3, Vite vs. Webpack, Pinia vs. Vuex, etc.) in line with your preferences.
 
 ```text
