@@ -87,16 +87,21 @@ cd ..
 
 ```
 example-host/
-├─ src/
-│  ├─ assets/
-│  ├─ components/
-│  ├─ css/
-│  ├─ layouts/
-│  ├─ pages/
-│  ├─ store/
-│  ├─ router/
-│  ├─ App.vue
-│  └─ main.js
+|─ src/
+│  ├─ .quasar
+│  ├─ .vscode
+│  ├─ node_modules
+│  ├─ public
+│  ├─ src/
+│  │  ├─ assets/
+│  │  ├─ components/
+│  │  ├─ css/
+│  │  ├─ layouts/
+│  │  ├─ pages/
+│  │  ├─ store/
+│  │  ├─ router/
+│  │  ├─ App.vue
+│  │  └─ main.js
 ├─ docs/
 │  └─ README.md
 ├─ tests/
