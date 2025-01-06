@@ -69,35 +69,11 @@ Inside **each** repository, create the following folders:
 ```
 example-host/
 |─ src/
-│  ├─ .quasar
-│  ├─ .vscode
-│  ├─ node_modules
-│  ├─ public
-│  ├─ src/
-│  │  ├─ assets/
-│  │  ├─ boot/
-│  │  ├─ components/
-│  │  ├─ css/
-│  │  ├─ layouts/
-│  │  ├─ pages/
-│  │  ├─ router/
-│  │  ├─ stores/
-│  │  ├─ App.vue
-│  │  └─ env.d.ts
 ├─ docs/
 │  └─ README.md
 ├─ tests/
-│  ├─ unit/
-│  └─ e2e/
 ├─ config/
-│  ├─ firebase.json
-│  ├─ quasar.config.js (or quasar.config.js)
-│  ├─ webpack.config.js
-│  └─ ...
 ├─ build/
-│  └─ ...
-├─ package.json
-└─ ...
 ```
 
 > **Commands to Create Folders:**
