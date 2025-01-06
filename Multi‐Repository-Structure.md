@@ -301,6 +301,115 @@ export const useTenantStore = defineStore('tenant', {
 });
 ```
 
+**File: `quasar.config.js`**
+
+```javascript
+/* eslint-disable @typescript-eslint/no-var-requires */
+
+import { defineConfig } from '#q-app/wrappers';
+import { ModuleFederationPlugin } from 'webpack';
+
+export default defineConfig((/* ctx */) => {
+  return {
+    eslint: {
+      warnings: true,
+      errors: true,
+    },
+
+    boot: [
+      'axios', // Pre-existing boot files
+      // Add other boot files if needed
+    ],
+
+    css: [
+      'app.scss', // Ensure this matches your global styles
+    ],
+
+    extras: [
+      'roboto-font', 
+      'material-icons', // Keep or modify based on project needs
+    ],
+
+    build: {
+      vueRouterMode: 'history', // Using history mode for cleaner URLs
+
+      esbuildTarget: {
+        browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
+        node: 'node20',
+      },
+
+      typescript: {
+        strict: true,
+        vueShim: true,
+      },
+
+      chainWebpack(chain) {
+        chain.plugin('module-federation').use(ModuleFederationPlugin, [
+          {
+            name: 'host',
+            remotes: {
+              tickets: 'tickets@https://tickets-yourproject.web.app/remoteEntry.js',
+              knowledge: 'knowledge@https://knowledge-yourproject.web.app/remoteEntry.js',
+              admin: 'admin@https://admin-yourproject.web.app/remoteEntry.js',
+            },
+            shared: {
+              vue: { singleton: true, eager: true },
+              'vue-router': { singleton: true, eager: true },
+              pinia: { singleton: true, eager: true },
+            },
+          },
+        ]);
+      },
+    },
+
+    devServer: {
+      server: {
+        type: 'http',
+      },
+      open: true, // Opens the browser on start
+    },
+
+    framework: {
+      config: {
+        // Add framework-wide config if needed
+      },
+      plugins: [
+        // Add Quasar plugins as necessary
+      ],
+    },
+
+    animations: [], // Keeping animations minimal; update if needed
+
+    ssr: {
+      prodPort: 3000,
+      middlewares: ['render'], // Keep as is
+    },
+
+    pwa: {
+      workboxMode: 'GenerateSW', // Default setup for PWA
+    },
+
+    capacitor: {
+      hideSplashscreen: true,
+    },
+
+    electron: {
+      preloadScripts: ['electron-preload'],
+      inspectPort: 5858,
+      bundler: 'packager',
+
+      builder: {
+        appId: 'host',
+      },
+    },
+
+    bex: {
+      extraScripts: [],
+    },
+  };
+});
+```
+
 ### **2.6.2. Sub-Projects**
 
 #### **Local Router (Optional)**
@@ -332,24 +441,38 @@ Ensure the **entry component** is exposed in the sub-project’s **Module Federa
 
 **File: `quasar.config.js` (Admin Sub-Project)**
 ```javascript
-const { ModuleFederationPlugin } = require('webpack').container;
+import { defineConfig } from '#q-app/wrappers';
+import { ModuleFederationPlugin } from 'webpack';
 
-module.exports = {
-  plugins: [
-    new ModuleFederationPlugin({
-      name: 'admin',
-      filename: 'remoteEntry.js',
-      exposes: {
-        './App': './src/App.vue',
+export default defineConfig(() => {
+  return {
+    build: {
+      chainWebpack(chain) {
+        chain.plugin('module-federation').use(ModuleFederationPlugin, [
+          {
+            name: 'admin', // Unique name for this sub-project
+            filename: 'remoteEntry.js', // Filename for the remote module
+            exposes: {
+              './App': './src/App.vue', // Top-level entry point exposed for the host
+            },
+            shared: {
+              vue: { singleton: true, eager: true }, // Shared Vue instance
+              'vue-router': { singleton: true, eager: true }, // Shared Vue Router
+              pinia: { singleton: true, eager: true }, // Shared Pinia state management
+            },
+          },
+        ]);
       },
-      shared: {
-        vue: { singleton: true },
-        'vue-router': { singleton: true },
-        pinia: { singleton: true },
-      },
-    }),
-  ],
-};
+    },
+
+    // Add any other admin-specific configurations
+    framework: {
+      config: {},
+      plugins: [],
+    },
+  };
+});
+
 ```
 
 ## Summary
