@@ -178,7 +178,7 @@ git commit -m "Initialize Quasar project"
 git push origin main
 ```
 
-Repeat for **Tickets**, **Knowledge**, and **Administration** repositories.
+Repeat for **Knowledge**, and **Administration** repositories.
 
 ---
 
@@ -197,38 +197,165 @@ Repeat for **Tickets**, **Knowledge**, and **Administration** repositories.
 
 ---
 
-## 2.6. **Pinia/Vuex and Router Setup**
+## 2.6. Pinia and Router Setup
 
-### 2.6.1. **Host Repo**  
-- **Global Router** with placeholder routes for each sub-project:
-  ```js
-  // src/router/index.js
-  import { createRouter, createWebHistory } from 'vue-router';
+### **2.6.1. Host Repo**
 
-  const routes = [
-    { path: '/', component: () => import('../pages/IndexPage.vue') },
-    { path: '/tickets', component: () => import('remote/tickets/App') },
-    { path: '/knowledge', component: () => import('remote/knowledge/App') },
-    { path: '/admin', component: () => import('remote/admin/App') },
-  ];
+#### **Global Router with Placeholder Routes for Sub-Projects**
 
-  export default createRouter({
-    history: createWebHistory(),
+The host application manages the **global router** and integrates sub-projects via **Module Federation**. Placeholder routes are defined in the host for dynamic integration with sub-projects.
+
+**File: `src/router/index.ts`**
+```typescript
+import { defineRouter } from '#q-app/wrappers';
+import {
+  createMemoryHistory,
+  createRouter,
+  createWebHashHistory,
+  createWebHistory,
+} from 'vue-router';
+
+const routes = [
+  {
+    path: '/',
+    component: () => import('layouts/MainLayout.vue'),
+    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
+  },
+  { path: '/knowledge', component: () => import('remote/knowledge/App') },
+  { path: '/admin', component: () => import('remote/admin/App') },
+
+  // Fallback route for unknown paths
+  {
+    path: '/:catchAll(.*)*',
+    component: () => import('pages/ErrorNotFound.vue'),
+  },
+];
+
+export default defineRouter(function () {
+  const createHistory = process.env.SERVER
+    ? createMemoryHistory
+    : process.env.VUE_ROUTER_MODE === 'history'
+    ? createWebHistory
+    : createWebHashHistory;
+
+  const Router = createRouter({
+    scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
+    history: createHistory(process.env.VUE_ROUTER_BASE),
   });
-  ```
 
-- **Global Store** (if using Pinia):
-  ```js
-  // src/store/index.js
-  import { createPinia } from 'pinia';
-  const store = createPinia();
-  export default store;
-  ```
+  return Router;
+});
+```
 
-### 2.6.2. **Sub-Projects**  
-- Each sub-project may have its own smaller router, or if you are purely module-federating, you might rely on the host.  
-- If you need local routing inside sub-projects, define it in `src/router/index.js`, but ensure you **expose** the top-level component via Module Federation so the host can reference it.
+#### **Global Store (Pinia)**
+
+The host initializes **Pinia** as the global store and optionally registers plugins for cross-cutting concerns like logging or caching.
+
+**File: `stores/index.ts`**
+```typescript
+import { defineStore } from '#q-app/wrappers';
+import { createPinia } from 'pinia';
+
+declare module 'pinia' {
+  export interface PiniaCustomProperties {
+    // Define custom properties here if needed
+  }
+}
+
+export default defineStore(() => {
+  const pinia = createPinia();
+
+  // Optionally add Pinia plugins here
+  // pinia.use(SomePiniaPlugin);
+
+  return pinia;
+});
+```
+
+#### **Example Store**
+
+An example store for managing **tenant-specific state**:
+
+**File: `stores/tenant-store.ts`**
+```typescript
+import { defineStore } from 'pinia';
+
+export const useTenantStore = defineStore('tenant', {
+  state: () => ({
+    tenantId: null,
+    settings: null,
+  }),
+  actions: {
+    setTenant(tenantId: string, settings: Record<string, unknown>) {
+      this.tenantId = tenantId;
+      this.settings = settings;
+    },
+  },
+});
+```
+
+### **2.6.2. Sub-Projects**
+
+#### **Local Router (Optional)**
+Each sub-project may define its **own router** for internal navigation. However, the top-level component must be exposed via **Module Federation** to allow the host to integrate the sub-project dynamically.
+
+**Example Sub-Project Router (`admin/src/router/index.ts`):**
+```typescript
+import { createRouter, createWebHistory } from 'vue-router';
+
+const routes = [
+  {
+    path: '/',
+    component: () => import('layouts/AdminLayout.vue'),
+    children: [
+      { path: '', component: () => import('pages/AdminList.vue') },
+      { path: ':id', component: () => import('pages/AdminDetails.vue') },
+    ],
+  },
+];
+
+export default createRouter({
+  history: createWebHistory(),
+  routes,
+});
+```
+
+#### **Expose Sub-Project via Module Federation**
+Ensure the **entry component** is exposed in the sub-project’s **Module Federation configuration**:
+
+**File: `quasar.config.js` (Admin Sub-Project)**
+```javascript
+const { ModuleFederationPlugin } = require('webpack').container;
+
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'admin',
+      filename: 'remoteEntry.js',
+      exposes: {
+        './App': './src/App.vue',
+      },
+      shared: {
+        vue: { singleton: true },
+        'vue-router': { singleton: true },
+        pinia: { singleton: true },
+      },
+    }),
+  ],
+};
+```
+
+## Summary
+
+- **Host Repo**:
+  - Defines a **global router** with dynamic placeholder routes for sub-projects.
+  - Initializes a **global Pinia store** for shared state management.
+- **Sub-Projects**:
+  - May have a **local router** for internal navigation.
+  - Must expose a **top-level component** (e.g., `App.vue`) via **Module Federation** for host integration.
+
+This structure ensures seamless integration, modularity, and flexibility for the multi-repository architecture.
 
 ---
 
