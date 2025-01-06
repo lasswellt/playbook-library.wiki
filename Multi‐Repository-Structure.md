@@ -79,7 +79,11 @@ example-host/
 > **Commands to Create Folders:**
 
 ```bash
-mkdir src docs tests config build
+mkdir src
+mkdir docs
+mkdir tests
+mkdir config
+mkdir build
 mv README.md docs/README.md
 ```
 
