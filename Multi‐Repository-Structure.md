@@ -94,14 +94,15 @@ example-host/
 │  ├─ public
 │  ├─ src/
 │  │  ├─ assets/
+│  │  ├─ boot/
 │  │  ├─ components/
 │  │  ├─ css/
 │  │  ├─ layouts/
 │  │  ├─ pages/
-│  │  ├─ store/
 │  │  ├─ router/
+│  │  ├─ stores/
 │  │  ├─ App.vue
-│  │  └─ main.js
+│  │  └─ env.d.ts
 ├─ docs/
 │  └─ README.md
 ├─ tests/
