@@ -1,4 +1,4 @@
-> **Note**: This step assumes you have completed **Step 1 – [[Google Cloud & Firebase Setup](https://github.com/lasswellt/playbook-library/wiki/Google-Cloud-&-Firebase-Setup)](https://github.com/lasswellt/playbook-library/wiki/Google-Cloud-&-Firebase-Setup)**. We will dive deeper into Quasar setup, router/Pinia configuration, and other advanced topics in **Step 3**.
+> **Note**: This step assumes you have completed **Step 1 – [Google Cloud & Firebase Setup](https://github.com/lasswellt/playbook-library/wiki/Google-Cloud-&-Firebase-Setup)**. We will dive deeper into Quasar setup, router/Pinia configuration, and other advanced topics in **Step 3**.
 
 ---
 
@@ -6,9 +6,9 @@
 
 You’ll maintain one **host** repository and multiple **sub-project** repositories. For example:
 
-1. **[[example-host](https://github.com/lasswellt/pb-example-host)](https://github.com/lasswellt/pb-example-host)**
-2. **[[example-knowledge](https://github.com/lasswellt/pb-example-knowledge)](https://github.com/lasswellt/pb-example-knowledge)**
-3. **[[example-administration](https://github.com/lasswellt/pb-example-administration)](https://github.com/lasswellt/pb-example-administration)**
+1. **[example-host](https://github.com/lasswellt/pb-example-host)**
+2. **[example-knowledge](https://github.com/lasswellt/pb-example-knowledge)**
+3. **[example-administration](https://github.com/lasswellt/pb-example-administration)**
 
 Each sub-project is a **Quasar** application that exposes part of your system via **Module Federation**. The **host app** is responsible for:
 
@@ -25,7 +25,7 @@ Module Federation (built into **Webpack**) allows you to load and integrate sepa
 ## 2.2. **Create Repositories on GitHub**
 
 1. **Navigate** to your GitHub organization or personal account.
-2. **Click on “[[New Repository](https://github.com/new)](https://github.com/new)”** and create each repo with the following settings:
+2. **Click on “[New Repository](https://github.com/new)”** and create each repo with the following settings:
    - **Owner**: e.g., `YOUR_ORG` or your username  
    - **Repository Name**: e.g., `example-host`, `example-knowledge`, etc.  
    - **Description**: *(Optional)* Provide a brief summary.  
